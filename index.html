@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c5b4c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="南非英语">
+  <meta name="description" content="2027年2月南非出差英语：听、说、学、背、练、看">
+  <title>南非出差英语</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <style>
+:root {
+  --bg: #f3efe6;
+  --bg-deep: #e8e1d3;
+  --card: #fffdf8;
+  --ink: #1a1714;
+  --muted: #5e574e;
+  --line: #d9d1c3;
+  --teal: #0c5b4c;
+  --teal-mid: #147a66;
+  --teal-soft: #e3f0ec;
+  --copper: #b44a1f;
+  --copper-soft: #f8e6dc;
+  --good: #1b6b45;
+  --good-soft: #e5f3ea;
+  --warn: #8a4b12;
+  --shadow: 0 10px 28px rgba(28, 22, 16, 0.08);
+  --radius: 18px;
+  --top: env(safe-area-inset-top, 0px);
+  --bot: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+button, input, select { font: inherit; color: inherit; }
+button {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.45; cursor: default; }
+h1, h2, h3, p { margin: 0; }
+a { color: var(--teal); }
+#app {
+  min-height: 100dvh;
+  min-height: 100vh;
+  padding-bottom: calc(24px + var(--bot));
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: calc(8px + var(--top)) 12px 8px;
+  background: color-mix(in srgb, var(--bg) 88%, white);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar h1 {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+.topbar .side {
+  min-width: 64px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  font-weight: 650;
+  color: var(--teal);
+}
+.topbar .side:active { background: var(--teal-soft); }
+.topbar .side.right { text-align: right; }
+.wrap { padding: 16px 16px 0; max-width: 560px; margin: 0 auto; }
+.wrap.home { padding-top: calc(16px + var(--top)); }
+.kicker {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+}
+.hero-title { font-size: 28px; line-height: 1.25; font-weight: 800; margin: 4px 0 6px; }
+.lede { color: var(--muted); font-size: 15px; }
+.banner, .card, .tile, .item, .panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.banner { padding: 16px; margin: 14px 0; }
+.banner.copper { background: var(--copper-soft); border-color: #efd0c0; }
+.banner.teal { background: var(--teal-soft); border-color: #cfe0da; }
+.banner.good { background: var(--good-soft); border-color: #cbe4d3; }
+.banner.alert { background: #f8e8e6; border-color: #ead0cb; }
+.banner h2 { font-size: 18px; margin-bottom: 6px; }
+.banner ol { margin: 8px 0 0; padding-left: 1.25em; }
+.banner li { margin: 6px 0; }
+.row-btn, .primary, .secondary, .ghost, .danger, .goodbtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: 17px;
+  text-align: center;
+}
+.primary { background: var(--teal); color: #fff; }
+.primary:active { background: #09483c; }
+.secondary { background: var(--teal-soft); color: var(--teal); }
+.secondary:active { filter: brightness(0.96); }
+.ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.danger { background: var(--copper-soft); color: var(--copper); }
+.goodbtn { background: var(--good); color: #fff; }
+.btn-row { display: flex; gap: 10px; margin-top: 12px; }
+.btn-row > * { flex: 1; }
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 16px 0 8px;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 108px;
+  padding: 14px;
+  text-align: left;
+}
+.tile:active { transform: scale(0.985); }
+.tile .ico { font-size: 22px; margin-bottom: 18px; }
+.tile b { font-size: 22px; }
+.tile span { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.progress-wrap { margin: 8px 0 0; }
+.bar {
+  height: 8px;
+  background: var(--bg-deep);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.bar > i { display: block; height: 100%; background: var(--teal); width: 0; }
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 16px 12px;
+  max-width: 560px;
+  margin: 0 auto;
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #efe9dc;
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 14px;
+  border: 1px solid transparent;
+}
+.chip.on { background: var(--teal); color: #fff; }
+.item {
+  padding: 14px;
+  margin: 0 0 10px;
+  text-align: left;
+  width: 100%;
+}
+.item .en {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+  font-family: Georgia, "Times New Roman", "Noto Serif", serif;
+}
+.item .zh { margin-top: 6px; font-size: 16px; }
+.item .meta { margin-top: 8px; color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  display: inline-block;
+  background: var(--teal-soft);
+  color: var(--teal);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.tag.copper { background: var(--copper-soft); color: var(--copper); }
+.note {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+.hidden { display: none !important; }
+.phrase-en {
+  font-family: Georgia, "Times New Roman", "Noto Serif", serif;
+  font-size: 26px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+.phrase-zh { font-size: 20px; margin-top: 10px; }
+.scene-line { color: var(--muted); font-size: 14px; margin: 6px 0 12px; }
+.bigcard { padding: 20px 16px; margin: 8px 0 14px; }
+.center { text-align: center; }
+.muted { color: var(--muted); }
+.tiny { font-size: 13px; color: var(--muted); }
+.source {
+  display: block;
+  padding: 14px;
+  margin: 0 0 10px;
+  text-decoration: none;
+  color: inherit;
+}
+.source b { display: block; font-size: 17px; margin-bottom: 4px; color: var(--teal); }
+.step {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--teal);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  margin-right: 6px;
+}
+.prompt {
+  background: var(--bg-deep);
+  border-radius: 16px;
+  padding: 28px 16px;
+  text-align: center;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.prompt .ask { font-size: 15px; color: var(--muted); margin-bottom: 10px; }
+.prompt .q { font-size: 24px; font-weight: 800; line-height: 1.4; }
+.status { font-size: 14px; color: var(--muted); min-height: 1.4em; margin: 8px 0; }
+.list-end { height: 8px; }
+@media (max-width: 360px) {
+  .phrase-en { font-size: 22px; }
+  .hero-title { font-size: 24px; }
+  .grid { gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile:active { transform: none; }
+}
+
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+  window.SA_PHRASES = [{"id":1,"en":"Sorry, could you say that again?","zh":"不好意思，您能再说一遍吗？","scene":"礼貌与请人重复","priority":"先学","speak":true,"note":"听不清时最先用的一句，语气要平稳，不必连连道歉。"},{"id":2,"en":"Sorry, I didn't catch that.","zh":"不好意思，我没听清。","scene":"礼貌与请人重复","priority":"先学","speak":true,"note":"比 say that again 更强调“没听清”，不是不同意。"},{"id":3,"en":"Could you speak a little more slowly, please?","zh":"您能说慢一点吗？","scene":"礼貌与请人重复","priority":"先学","speak":true,"note":"这是这次出差最值得先练熟的句子之一。"},{"id":4,"en":"Could you repeat the last part, please?","zh":"您能把最后那部分再重复一遍吗？","scene":"礼貌与请人重复","priority":"先学","speak":true,"note":"前面听懂了、只漏了结尾时用，比整句重来更自然。"},{"id":5,"en":"Could you spell that for me, please?","zh":"您能帮我拼写一下吗？","scene":"礼貌与请人重复","priority":"先学","speak":true,"note":"人名、地名、邮箱最好请对方拼出来。"},{"id":6,"en":"Could you write that down for me, please?","zh":"您能帮我写下来吗？","scene":"礼貌与请人重复","priority":"先学","speak":true,"note":"地址、会议室房号、电话，写下来最省事。"},{"id":7,"en":"Just to make sure I understood: the meeting is at ten, right?","zh":"我确认一下：会议是十点开始，对吗？","scene":"礼貌与请人重复","priority":"先学","speak":true,"note":"把你听到的关键信息复述一遍，请对方点头或纠正。时间按实际情况改。"},{"id":8,"en":"Sorry, could you say the number again, a little more slowly?","zh":"不好意思，这个号码您能再慢一点说一遍吗？","scene":"礼貌与请人重复","priority":"先学","speak":true,"note":"电话、价格、房间号都适用。"},{"id":9,"en":"Thank you for your patience.","zh":"谢谢您的耐心。","scene":"礼貌与请人重复","priority":"先学","speak":true,"note":"请人重复或说慢以后，补上这句很得体。"},{"id":10,"en":"I'm still getting used to the accent. Please bear with me.","zh":"我还在适应这边的口音，请多包涵。","scene":"礼貌与请人重复","priority":"先学","speak":true,"note":"南非英语听起来会和美式、英式不一样，这句能大大方方说明情况。"},{"id":11,"en":"Would you mind repeating that?","zh":"麻烦您再重复一遍，可以吗？","scene":"礼貌与请人重复","priority":"先学","speak":true,"note":"比 could you say that again 稍正式一点，开会时也好用。"},{"id":12,"en":"Could you speak up a little? It's a bit noisy here.","zh":"您能稍微大声一点吗？这里有点吵。","scene":"礼貌与请人重复","priority":"先学","speak":true,"note":"机场、餐厅、车里都常用。"},{"id":13,"en":"Excuse me, where is the check-in counter for this airline?","zh":"请问，这家航空公司的值机柜台在哪里？","scene":"机场与过关","priority":"先学","speak":true,"note":""},{"id":14,"en":"I'm here to check in for my flight.","zh":"我来办理这班飞机的登机手续。","scene":"机场与过关","priority":"先学","speak":true,"note":"如有需要，可补上城市名，例如 for my flight to Cape Town。"},{"id":15,"en":"Here's my passport and booking confirmation.","zh":"这是我的护照和预订确认。","scene":"机场与过关","priority":"先学","speak":true,"note":""},{"id":16,"en":"Can I take this bag as carry-on?","zh":"这个包可以随身带上飞机吗？","scene":"机场与过关","priority":"先学","speak":true,"note":""},{"id":17,"en":"Which gate does the flight depart from?","zh":"这班飞机从几号登机口出发？","scene":"机场与过关","priority":"先学","speak":true,"note":""},{"id":18,"en":"Is the flight on time?","zh":"航班准点吗？","scene":"机场与过关","priority":"先学","speak":true,"note":""},{"id":19,"en":"I'm here on business.","zh":"我是来出差的。","scene":"机场与过关","priority":"先学","speak":true,"note":"过关时若问 What's the purpose of your visit? 可以这样答。"},{"id":20,"en":"I'm attending business meetings.","zh":"我来参加商务会议。","scene":"机场与过关","priority":"先学","speak":true,"note":"比只说 on business 稍具体一点，仍不必展开不该讲的细节。"},{"id":21,"en":"I'll be staying for about two weeks.","zh":"我会待大约两个星期。","scene":"机场与过关","priority":"先学","speak":true,"note":"过关常问 How long will you be staying? 按实际天数改。"},{"id":22,"en":"I'll be staying at a hotel in the city.","zh":"我会住在城里的酒店。","scene":"机场与过关","priority":"先学","speak":true,"note":"若已有酒店名，直接说 I'll be staying at the ... Hotel。"},{"id":23,"en":"Where is baggage claim?","zh":"行李提取处在哪里？","scene":"机场与过关","priority":"先学","speak":true,"note":""},{"id":24,"en":"My luggage hasn't come out yet.","zh":"我的行李还没出来。","scene":"机场与过关","priority":"先学","speak":true,"note":""},{"id":25,"en":"I only have personal items. I have nothing to declare.","zh":"我只有个人物品，没有需要申报的东西。","scene":"机场与过关","priority":"先学","speak":true,"note":"只在情况确实如此时使用，不要照念。"},{"id":26,"en":"Where can I find a taxi or the ride-hailing pickup point?","zh":"出租车或者网约车接送点在哪里？","scene":"机场与过关","priority":"先学","speak":true,"note":"南非大城市常用网约车，具体用哪一家以当地当时能叫到的为准。"},{"id":27,"en":"I have a connecting flight. Where should I go?","zh":"我要转机，应该往哪里走？","scene":"机场与过关","priority":"先学","speak":true,"note":""},{"id":28,"en":"Could you take me to this address, please?","zh":"请您送我去这个地址。","scene":"交通与问路","priority":"先学","speak":true,"note":"把地址写在手机上给司机看，比只靠口说更稳妥。"},{"id":29,"en":"How long will it take to get there?","zh":"到那里大概要多久？","scene":"交通与问路","priority":"先学","speak":true,"note":""},{"id":30,"en":"How much will this trip cost?","zh":"这一趟大概要多少钱？","scene":"交通与问路","priority":"先学","speak":true,"note":"先问价，再上车。"},{"id":31,"en":"Please use the meter.","zh":"请打表计价。","scene":"交通与问路","priority":"先学","speak":true,"note":"坐普通出租车时可用。网约车通常上车前就能看到预估价格。"},{"id":32,"en":"Please stop here. This is fine.","zh":"请在这里停，这里就可以。","scene":"交通与问路","priority":"先学","speak":true,"note":""},{"id":33,"en":"Excuse me, how do I get to this hotel?","zh":"请问，去这家酒店怎么走？","scene":"交通与问路","priority":"先学","speak":true,"note":"同时把酒店名称或地图出示给对方看。"},{"id":34,"en":"Is it within walking distance?","zh":"走路能到吗？","scene":"交通与问路","priority":"先学","speak":true,"note":""},{"id":35,"en":"Could you drop me at the main entrance, please?","zh":"请您把我送到正门口。","scene":"交通与问路","priority":"先学","speak":true,"note":""},{"id":36,"en":"I'm going to the airport. What time should I leave?","zh":"我要去机场，应该什么时候出发？","scene":"交通与问路","priority":"先学","speak":true,"note":"可问酒店前台或司机，预留拥堵和过安检的时间。"},{"id":37,"en":"After the traffic light, please turn right.","zh":"过了红绿灯以后请右转。","scene":"交通与问路","priority":"先学","speak":true,"note":"你自己也可以说 traffic light。但当地人常把红绿灯叫 robot，听的时候不要误会。"},{"id":38,"en":"In South Africa, a “robot” means a traffic light.","zh":"在南非，robot 指的是红绿灯，不是机器人。","scene":"南非英语提示","priority":"先学","speak":false,"note":"你可能会听到：After the robot, turn left。这是辨认卡片，先听懂即可，不必故意去说 robot。"},{"id":39,"en":"I have a reservation under the name...","zh":"我有预订，名字是……","scene":"酒店","priority":"先学","speak":true,"note":"把护照上的姓说清楚，必要时拼写。"},{"id":40,"en":"I'd like to check in, please.","zh":"我要办理入住。","scene":"酒店","priority":"先学","speak":true,"note":""},{"id":41,"en":"I'd like to check out, please.","zh":"我要办理退房。","scene":"酒店","priority":"先学","speak":true,"note":""},{"id":42,"en":"Is breakfast included?","zh":"含早餐吗？","scene":"酒店","priority":"先学","speak":true,"note":""},{"id":43,"en":"What time is breakfast served?","zh":"早餐是几点到几点？","scene":"酒店","priority":"先学","speak":true,"note":""},{"id":44,"en":"Could I have the Wi-Fi password, please?","zh":"能告诉我 Wi-Fi 密码吗？","scene":"酒店","priority":"先学","speak":true,"note":""},{"id":45,"en":"Could you call a taxi for me at seven tomorrow morning?","zh":"请帮我预约明天早上七点的出租车。","scene":"酒店","priority":"先学","speak":true,"note":"时间按实际情况改。"},{"id":46,"en":"Could I have a receipt, please?","zh":"请给我一张收据。","scene":"酒店","priority":"先学","speak":true,"note":"酒店、用餐、打车都可以用这句。"},{"id":47,"en":"Could I have a tax invoice, please?","zh":"请给我一张税务发票。","scene":"酒店","priority":"先学","speak":true,"note":"出差报销往往需要 tax invoice，不只是普通小票。"},{"id":48,"en":"A table for two, please.","zh":"请给我一张两人桌。","scene":"用餐","priority":"先学","speak":true,"note":"一个人就说 A table for one, please。"},{"id":49,"en":"Could I see the menu, please?","zh":"请给我看一下菜单。","scene":"用餐","priority":"先学","speak":true,"note":""},{"id":50,"en":"I'll have this, please.","zh":"我要这个。","scene":"用餐","priority":"先学","speak":true,"note":"用手指菜单上的那一项即可，不必把菜名念得很完整。"},{"id":51,"en":"I don't eat pork.","zh":"我不吃猪肉。","scene":"用餐","priority":"先学","speak":true,"note":"按实际饮食改。如果吃素，可以说 I'm vegetarian。"},{"id":52,"en":"Could I have a bottle of still water, please?","zh":"请给我一瓶无气矿泉水。","scene":"用餐","priority":"先学","speak":true,"note":"still water 是无气水，sparkling water 是气泡水，菜单上常见。"},{"id":53,"en":"Could we have the bill, please?","zh":"请结账。","scene":"用餐","priority":"先学","speak":true,"note":"一个人也可以说 Could I have the bill, please?"},{"id":54,"en":"Can I pay by card?","zh":"可以刷卡吗？","scene":"用餐","priority":"先学","speak":true,"note":"酒店和商店同样适用。"},{"id":55,"en":"Is service included?","zh":"服务费已经包含了吗？","scene":"用餐","priority":"先学","speak":true,"note":"问清楚再决定要不要另给小费，不要想当然。"},{"id":56,"en":"How much is this?","zh":"这个多少钱？","scene":"数字日期价格","priority":"先学","speak":true,"note":""},{"id":57,"en":"Is that including VAT?","zh":"这个含增值税吗？","scene":"数字日期价格","priority":"先学","speak":true,"note":"南非有增值税 VAT，商务场合常要确认。"},{"id":58,"en":"Could you say the price slowly, please?","zh":"这个价格请您说慢一点。","scene":"数字日期价格","priority":"先学","speak":true,"note":""},{"id":59,"en":"That's fifteen, not fifty, right?","zh":"是十五，不是五十，对吗？","scene":"数字日期价格","priority":"先学","speak":true,"note":"15 和 50、16 和 60、13 和 30 最容易听混，听完务必确认。"},{"id":60,"en":"The meeting is on the twelfth of February at half past nine.","zh":"会议是在二月十二日上午九点半。","scene":"数字日期价格","priority":"先学","speak":true,"note":"按实际改日期。南非习惯常用日-月-年；half past nine 是 9:30。"},{"id":61,"en":"Could you confirm the date and time?","zh":"请您确认一下日期和时间。","scene":"数字日期价格","priority":"先学","speak":true,"note":""},{"id":62,"en":"I'll be there at quarter to eight.","zh":"我会在七点四十五到。","scene":"数字日期价格","priority":"先学","speak":true,"note":"quarter to eight = 7:45；quarter past eight = 8:15。"},{"id":63,"en":"It's about twenty minutes away.","zh":"大概二十分钟的路程。","scene":"数字日期价格","priority":"先学","speak":true,"note":""},{"id":64,"en":"The currency is the rand. You'll hear prices in rand and cents.","zh":"当地货币是兰特，价格会用 rand 和 cents 来报。","scene":"南非英语提示","priority":"先学","speak":false,"note":"货币符号是 R。这是辨认说明，听到 five hundred rand 就是 500 兰特。"},{"id":65,"en":"Nice to meet you. I'm [name], from [company].","zh":"很高兴认识您。我是……，来自……。","scene":"开会与商务","priority":"先学","speak":true,"note":"把名字和公司的对外英文名提前练熟，当场再想会卡壳。"},{"id":66,"en":"Thank you for taking the time to meet with me.","zh":"谢谢您抽时间见我。","scene":"开会与商务","priority":"先学","speak":true,"note":""},{"id":67,"en":"Could we go over the agenda first?","zh":"我们先看一下议程，好吗？","scene":"开会与商务","priority":"先学","speak":true,"note":""},{"id":68,"en":"Just to clarify, do you mean this option?","zh":"我确认一下，您指的是这个方案吗？","scene":"开会与商务","priority":"先学","speak":true,"note":"没听准时，先澄清再往下谈，比硬着头皮继续更安全。"},{"id":69,"en":"That's a good point.","zh":"这个观点很好。","scene":"开会与商务","priority":"先学","speak":true,"note":"给自己一两秒思考时间时，也可以先用这句接住。"},{"id":70,"en":"I'll need to confirm this with my colleagues and get back to you.","zh":"这件事我需要和同事确认后，再回复您。","scene":"开会与商务","priority":"先学","speak":true,"note":"当场拍不了板时用，清楚而且得体。"},{"id":71,"en":"When would be a good time to follow up?","zh":"后续跟进什么时间比较合适？","scene":"开会与商务","priority":"先学","speak":true,"note":""},{"id":72,"en":"I'll send you a short summary by email today.","zh":"我今天会发一封简短的邮件纪要给您。","scene":"开会与商务","priority":"先学","speak":true,"note":"只承诺做得到的时间。"},{"id":73,"en":"Thank you, that was very helpful.","zh":"谢谢，这对我很有帮助。","scene":"开会与商务","priority":"先学","speak":true,"note":""},{"id":74,"en":"Sorry, could we take that point a little more slowly?","zh":"不好意思，这一点我们能不能讲慢一点？","scene":"开会与商务","priority":"先学","speak":true,"note":"开会听到关键数字、条款时用。"},{"id":75,"en":"What's the next step on your side?","zh":"接下来贵方打算怎么推进？","scene":"开会与商务","priority":"先学","speak":true,"note":""},{"id":76,"en":"Could we put that in writing, please?","zh":"这一点能否写成书面确认？","scene":"开会与商务","priority":"先学","speak":true,"note":"口头说成的事情，最好请对方邮件确认。"},{"id":77,"en":"The line is breaking up. Could I call you back?","zh":"信号不太好，我给您打回去可以吗？","scene":"应急与联系","priority":"先学","speak":true,"note":""},{"id":78,"en":"I can barely hear you. Can you hear me?","zh":"我几乎听不清您，您能听到我吗？","scene":"应急与联系","priority":"先学","speak":true,"note":""},{"id":79,"en":"May I have your business card?","zh":"能给我一张您的名片吗？","scene":"应急与联系","priority":"先学","speak":true,"note":""},{"id":80,"en":"Here's my card.","zh":"这是我的名片。","scene":"应急与联系","priority":"先学","speak":true,"note":"如果没带名片，改用下一句 Let me share my contact details。"},{"id":81,"en":"Could you send me an email with those details?","zh":"请把这些细节发到我邮箱，好吗？","scene":"应急与联系","priority":"先学","speak":true,"note":""},{"id":82,"en":"What's the best way to reach you?","zh":"怎么联系您最方便？","scene":"应急与联系","priority":"先学","speak":true,"note":""},{"id":83,"en":"If we get disconnected, I'll call you back.","zh":"如果电话断了，我再打给您。","scene":"应急与联系","priority":"先学","speak":true,"note":""},{"id":84,"en":"Excuse me, I think I'm lost. Could you help me?","zh":"不好意思，我好像迷路了，能帮我一下吗？","scene":"应急与联系","priority":"先学","speak":true,"note":"同时把地址或地图拿给对方看。"},{"id":85,"en":"I don't feel well. Is there a pharmacy nearby?","zh":"我有点不舒服，附近有药店吗？","scene":"应急与联系","priority":"先学","speak":true,"note":""},{"id":86,"en":"“Just now” in South African English often means later, not immediately.","zh":"在南非英语里，just now 常常表示稍后再做，并不是“马上”。","scene":"南非英语提示","priority":"先学","speak":false,"note":"若对方说 I'll do it just now，不要理解为立即。now now 通常比 just now 更早一点。这是辨认卡片。"},{"id":87,"en":"Do you mean the first option, or the second one?","zh":"您是说第一个方案，还是第二个？","scene":"礼貌与请人重复","priority":"后补","speak":true,"note":""},{"id":88,"en":"I think I followed most of it, but I missed the last sentence.","zh":"前面我大概听懂了，但最后一句没跟上。","scene":"礼貌与请人重复","priority":"后补","speak":true,"note":""},{"id":89,"en":"Could you say that in another way, please?","zh":"您能换个说法再说一遍吗？","scene":"礼貌与请人重复","priority":"后补","speak":true,"note":"同一个意思换种说法，有时比再快说一遍更好懂。"},{"id":90,"en":"How much is the extra baggage fee?","zh":"超重行李费是多少？","scene":"机场与过关","priority":"后补","speak":true,"note":""},{"id":91,"en":"This is my baggage tag.","zh":"这是我的行李牌。","scene":"机场与过关","priority":"后补","speak":true,"note":"行李没有出来时，把它准备好。"},{"id":92,"en":"I have a laptop that I use for work.","zh":"我有一台办公用的笔记本电脑。","scene":"机场与过关","priority":"后补","speak":true,"note":"海关或安检问到电子设备时可用。只说事实。"},{"id":93,"en":"Where can I exchange currency?","zh":"在哪里可以兑换货币？","scene":"机场与过关","priority":"后补","speak":true,"note":""},{"id":94,"en":"I've missed my connection. What are my options?","zh":"我没赶上转机航班，现在有什么办法？","scene":"机场与过关","priority":"后补","speak":true,"note":""},{"id":95,"en":"Where is the arrivals hall?","zh":"到达大厅怎么走？","scene":"机场与过关","priority":"后补","speak":true,"note":""},{"id":96,"en":"Could you wait here for ten minutes, please?","zh":"请您在这里等我十分钟，可以吗？","scene":"交通与问路","priority":"后补","speak":true,"note":"先问清等候是否另计费。"},{"id":97,"en":"Is this the right way to the hotel?","zh":"去酒店是走这条路吗？","scene":"交通与问路","priority":"后补","speak":true,"note":""},{"id":98,"en":"Could you call a taxi for me, please?","zh":"能帮我叫一辆出租车吗？","scene":"交通与问路","priority":"后补","speak":true,"note":"酒店前台或餐厅都可以问。"},{"id":99,"en":"Where do I catch the airport train?","zh":"机场列车在哪里乘坐？","scene":"交通与问路","priority":"后补","speak":true,"note":"主要适用于约翰内斯堡奥利弗·坦博机场（OR Tambo）一带的 Gautrain。如果不是从这里入境，可以后学。"},{"id":100,"en":"Could you slow down a little, please?","zh":"请您开慢一点。","scene":"交通与问路","priority":"后补","speak":true,"note":""},{"id":101,"en":"Could I have a late checkout, please?","zh":"我可以晚一点退房吗？","scene":"酒店","priority":"后补","speak":true,"note":""},{"id":102,"en":"The Wi-Fi isn't working in my room.","zh":"我房间里的 Wi-Fi 连不上。","scene":"酒店","priority":"后补","speak":true,"note":""},{"id":103,"en":"Could I have a wake-up call at six, please?","zh":"请在六点叫我起床。","scene":"酒店","priority":"后补","speak":true,"note":"时间按实际情况改。"},{"id":104,"en":"Is there a shuttle to the airport?","zh":"有去机场的班车吗？","scene":"酒店","priority":"后补","speak":true,"note":""},{"id":105,"en":"The air conditioning isn't working.","zh":"空调坏了。","scene":"酒店","priority":"后补","speak":true,"note":""},{"id":106,"en":"Could I have a quieter room, please?","zh":"能给我换一间更安静的房间吗？","scene":"酒店","priority":"后补","speak":true,"note":""},{"id":107,"en":"Could you store my luggage for a few hours?","zh":"能帮我寄存几个小时行李吗？","scene":"酒店","priority":"后补","speak":true,"note":""},{"id":108,"en":"Is there a place nearby where I can get dinner?","zh":"附近有地方可以吃晚饭吗？","scene":"酒店","priority":"后补","speak":true,"note":""},{"id":109,"en":"What do you recommend?","zh":"您推荐什么？","scene":"用餐","priority":"后补","speak":true,"note":""},{"id":110,"en":"I'm allergic to nuts.","zh":"我对坚果过敏。","scene":"用餐","priority":"后补","speak":true,"note":"按实际过敏项改，例如 dairy（乳制品）或 shellfish（壳类海鲜）。有过敏一定要说清楚。"},{"id":111,"en":"Could you make that less spicy, please?","zh":"能做得不要那么辣吗？","scene":"用餐","priority":"后补","speak":true,"note":""},{"id":112,"en":"Just water for now, thank you.","zh":"先只要水，谢谢。","scene":"用餐","priority":"后补","speak":true,"note":"还没想好点什么，或在等人时用。"},{"id":113,"en":"Could we have a quieter table, please?","zh":"能给我们换张安静一点的桌子吗？","scene":"用餐","priority":"后补","speak":true,"note":""},{"id":114,"en":"Could you break that number down for me, digit by digit?","zh":"这个号码能否一位一位地报给我？","scene":"数字日期价格","priority":"后补","speak":true,"note":"电话、账号、确认号都适用。"},{"id":115,"en":"That's five hundred and twenty rand.","zh":"那是五百二十兰特。","scene":"数字日期价格","priority":"后补","speak":true,"note":"用来练习听和说金额。实际数字按对方所说替换。"},{"id":116,"en":"Is this the price per person or for the whole table?","zh":"这是每人的价格，还是全桌的价格？","scene":"数字日期价格","priority":"后补","speak":true,"note":""},{"id":117,"en":"My phone number is plus eight six...","zh":"我的手机号是加八六……","scene":"数字日期价格","priority":"后补","speak":true,"note":"先报国家区号，再一位一位报后面的数字。"},{"id":118,"en":"Could you walk me through this slide, please?","zh":"请您把这页幻灯片讲一下，好吗？","scene":"开会与商务","priority":"后补","speak":true,"note":""},{"id":119,"en":"Could we come back to that later?","zh":"这一点我们稍后回来再谈，好吗？","scene":"开会与商务","priority":"后补","speak":true,"note":"暂时没听懂、又不想卡住全场时用。"},{"id":120,"en":"I agree in principle, but I'd like to check one detail.","zh":"原则上我同意，但有一个细节想再确认。","scene":"开会与商务","priority":"后补","speak":true,"note":""},{"id":121,"en":"I'm afraid I can't agree to that as it stands.","zh":"按现在这个条件，恐怕我还不能同意。","scene":"开会与商务","priority":"后补","speak":true,"note":"这是礼貌地表示还不能接受，不是争吵。"},{"id":122,"en":"Could we look at another option?","zh":"我们能否看一下其他方案？","scene":"开会与商务","priority":"后补","speak":true,"note":""},{"id":123,"en":"We can work with that timeline.","zh":"这个时间安排我们可以配合。","scene":"开会与商务","priority":"后补","speak":true,"note":"只在你真的可以配合时说。"},{"id":124,"en":"Let's take a short break.","zh":"我们休息几分钟吧。","scene":"开会与商务","priority":"后补","speak":true,"note":"也可以给自己一点时间整理刚听到的内容。"},{"id":125,"en":"Thank you for your hospitality.","zh":"谢谢您的接待。","scene":"开会与商务","priority":"后补","speak":true,"note":"会议结束或离开时用。"},{"id":126,"en":"Could you share those figures again, please?","zh":"那些数字请您再讲一遍，好吗？","scene":"开会与商务","priority":"后补","speak":true,"note":""},{"id":127,"en":"I'd like to briefly explain the purpose of this meeting.","zh":"我想先简要说明这次会议的目的。","scene":"开会与商务","priority":"后补","speak":true,"note":""},{"id":128,"en":"Could you send me a WhatsApp message instead?","zh":"您改用 WhatsApp 发我消息，好吗？","scene":"应急与联系","priority":"后补","speak":true,"note":"南非日常联系很常用 WhatsApp。先确认对方方便用再用这句。"},{"id":129,"en":"Let me share my contact details.","zh":"我把我的联系方式给您。","scene":"应急与联系","priority":"后补","speak":true,"note":"没有名片时用。"},{"id":130,"en":"I need to charge my phone. Is there a plug I can use?","zh":"我手机需要充电，这里有插座可以用吗？","scene":"应急与联系","priority":"后补","speak":true,"note":"南非常用插头是 M 型，较新的标准还有 N 型。出发前最好自备转换头。"},{"id":131,"en":"Please call an ambulance.","zh":"请帮我叫救护车。","scene":"应急与联系","priority":"后补","speak":true,"note":"这是紧急求助句。当地具体急救电话以官方公布为准，不要只靠记忆中的号码。"},{"id":132,"en":"I need the police.","zh":"我需要警察帮助。","scene":"应急与联系","priority":"后补","speak":true,"note":""},{"id":133,"en":"There's been a power cut. Do you have backup power?","zh":"现在停电了，这里有备用电源吗？","scene":"应急与联系","priority":"后补","speak":true,"note":"南非部分地区会有 load shedding（计划停电），酒店或会议室有时会提到。"},{"id":134,"en":"Load shedding means a scheduled power cut.","zh":"Load shedding 指的是计划停电。","scene":"南非英语提示","priority":"后补","speak":false,"note":"辨认卡片。听到 load shedding 就是按计划停电，不一定是突发故障。"},{"id":135,"en":"I've lost my wallet. Where is the nearest police station?","zh":"我钱包丢了，最近的警察局在哪里？","scene":"应急与联系","priority":"后补","speak":true,"note":""},{"id":136,"en":"Howzit is a casual hello. In business meetings, it's safer to say Good morning or Hello.","zh":"Howzit 是很随便的打招呼，商务场合还是用 Good morning 或 Hello 更稳妥。","scene":"南非英语提示","priority":"后补","speak":false,"note":"辨认即可。会议里不必主动用 slang。"},{"id":137,"en":"People may say “shame” to show sympathy, not to insult you.","zh":"对方说 shame，常常是表示同情或感慨，不一定是在说你丢人。","scene":"南非英语提示","priority":"后补","speak":false,"note":"例如听说行程很辛苦时，对方说 shame，多半是表示理解。"}];
+  </script>
+  <script>
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "saEnglishTrip2027.v1";
+  var NEW_PER_DAY = 8;
+  var TARGET = new Date(2027, 1, 1); // Feb 1, 2027 local
+  var SCENE_ORDER = [
+    "礼貌与请人重复",
+    "机场与过关",
+    "交通与问路",
+    "酒店",
+    "用餐",
+    "开会与商务",
+    "数字日期价格",
+    "应急与联系",
+    "南非英语提示"
+  ];
+  var SCENE_SHORT = {
+    "礼貌与请人重复": "请人重复",
+    "机场与过关": "过关",
+    "交通与问路": "打车问路",
+    "酒店": "酒店",
+    "用餐": "用餐",
+    "开会与商务": "开会",
+    "数字日期价格": "数字价格",
+    "应急与联系": "应急联系",
+    "南非英语提示": "当地说法"
+  };
+  var DRILL_FOCUS = [
+    "机场与过关",
+    "交通与问路",
+    "酒店",
+    "用餐",
+    "开会与商务",
+    "礼貌与请人重复"
+  ];
+  var SA_SOURCES = [
+    {
+      name: "SAfm 英语电台",
+      why: "南非公共广播的全国英语新闻谈话台，优先用这个听口音。",
+      href: "https://sabc-plus.com/radio/330/SA-FM"
+    },
+    {
+      name: "SABC News 新闻视频",
+      why: "公共广播的新闻画面和原声，适合听完整句子。",
+      href: "https://www.youtube.com/@sabcdigitalnews"
+    },
+    {
+      name: "总统府公开视频",
+      why: "正式讲话，接近开会时会听到的语体。",
+      href: "https://www.presidency.gov.za/video-gallery"
+    },
+    {
+      name: "总统府 YouTube 频道",
+      why: "同一类正式讲话，方便用手机打开。",
+      href: "https://www.youtube.com/channel/UCaVkkSIuwelBM9inQwm91FA"
+    },
+    {
+      name: "议会电视",
+      why: "公开会议原声。先确认这一段是英语，议会也使用其他官方语言。",
+      href: "https://www.parliament.gov.za/parliament-tv"
+    },
+    {
+      name: "议会 YouTube 频道",
+      why: "同样先确认是英语再听。",
+      href: "https://www.youtube.com/ParliamentofRSA"
+    },
+    {
+      name: "Channel Africa 电台",
+      why: "SABC 国际电台，作补充。主练习仍建议先听 SAfm 和新闻。",
+      href: "https://sabc-plus.com/live/481/Channel-Africa"
+    }
+  ];
+
+  var PHRASES = window.SA_PHRASES || [];
+  var state = null;
+  var storageOk = true;
+  var memoryOnly = false;
+  var screen = "home";
+  var ctx = {};
+  var voices = [];
+  var speaking = false;
+  var playlistTimer = null;
+  var ttsWatch = null;
+  var rec = null;
+  var recActive = false;
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function escapeHtml(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function todayStr(d) {
+    d = d || new Date();
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+  function weeksLeft() {
+    var now = new Date();
+    var ms = TARGET.getTime() - new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    var days = Math.max(0, Math.round(ms / 86400000));
+    return { days: days, weeks: Math.max(1, Math.round(days / 7)) };
+  }
+  function byId(id) {
+    for (var i = 0; i < PHRASES.length; i++) if (PHRASES[i].id === id) return PHRASES[i];
+    return null;
+  }
+  function speakable(p) { return p && p.speak; }
+
+  function defaultState() {
+    return {
+      v: 1,
+      last: null,
+      learned: [],
+      daily: { date: todayStr(), newIds: [], reviewedIds: [], spokenIds: [], heardSa: false },
+      srs: {},
+      newPerDay: NEW_PER_DAY,
+      slow: false
+    };
+  }
+  function rollDaily(s) {
+    var t = todayStr();
+    if (!s.daily || s.daily.date !== t) {
+      s.daily = { date: t, newIds: [], reviewedIds: [], spokenIds: [], heardSa: false };
+    }
+    return s;
+  }
+  function loadState() {
+    var s = defaultState();
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && parsed.v) s = parsed;
+      }
+      storageOk = true;
+      memoryOnly = false;
+    } catch (e) {
+      storageOk = false;
+      memoryOnly = true;
+    }
+    return rollDaily(s);
+  }
+  function saveState() {
+    if (!state) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      storageOk = true;
+      memoryOnly = false;
+    } catch (e) {
+      storageOk = false;
+      memoryOnly = true;
+    }
+  }
+  function rememberLast() {
+    state.last = {
+      screen: screen,
+      scene: ctx.scene || null,
+      index: ctx.index || 0,
+      mode: ctx.mode || null
+    };
+    saveState();
+  }
+
+  function learnedSet() {
+    var o = {};
+    (state.learned || []).forEach(function (id) { o[id] = true; });
+    return o;
+  }
+  function unlearnedList() {
+    var have = learnedSet();
+    return PHRASES.filter(function (p) { return !have[p.id]; });
+  }
+  function dueList() {
+    var now = Date.now();
+    var have = learnedSet();
+    var list = [];
+    Object.keys(state.srs || {}).forEach(function (k) {
+      var id = +k;
+      var card = state.srs[k];
+      if (have[id] && card && card.due <= now) list.push(id);
+    });
+    list.sort(function (a, b) { return (state.srs[a].due || 0) - (state.srs[b].due || 0); });
+    return list;
+  }
+  function todayNewQueue() {
+    var n = state.newPerDay || NEW_PER_DAY;
+    if (state.daily.newIds && state.daily.newIds.length) {
+      return state.daily.newIds.map(byId).filter(Boolean);
+    }
+    var left = unlearnedList().slice(0, n);
+    state.daily.newIds = left.map(function (p) { return p.id; });
+    saveState();
+    return left;
+  }
+  function todayNewRemaining() {
+    var have = learnedSet();
+    return todayNewQueue().filter(function (p) { return !have[p.id]; });
+  }
+  function markHeardSa() {
+    state.daily.heardSa = true;
+    saveState();
+  }
+  function markSpoken(id) {
+    if (state.daily.spokenIds.indexOf(id) < 0) state.daily.spokenIds.push(id);
+    saveState();
+  }
+  function markLearned(id) {
+    if (state.learned.indexOf(id) < 0) state.learned.push(id);
+    if (state.daily.reviewedIds.indexOf(id) < 0) { /* not reviewed yet */ }
+    var card = state.srs[id] || { box: 0 };
+    card.due = Date.now(); // enter review today
+    card.box = card.box || 0;
+    state.srs[id] = card;
+    saveState();
+  }
+  function markHard(id) {
+    state.srs[id] = { box: 0, due: Date.now() + 10 * 60 * 1000 };
+    if (state.daily.reviewedIds.indexOf(id) < 0) state.daily.reviewedIds.push(id);
+    saveState();
+  }
+  function markGood(id) {
+    var prev = state.srs[id] || { box: 0 };
+    var box = Math.min((prev.box || 0) + 1, 5);
+    var days = [0, 1, 3, 7, 14, 30][box];
+    state.srs[id] = { box: box, due: Date.now() + days * 86400000 };
+    if (state.daily.reviewedIds.indexOf(id) < 0) state.daily.reviewedIds.push(id);
+    saveState();
+  }
+
+  function refreshVoices() {
+    try { voices = window.speechSynthesis ? speechSynthesis.getVoices() || [] : []; }
+    catch (e) { voices = []; }
+    return voices;
+  }
+  function pickEnglishVoice() {
+    var list = refreshVoices();
+    var en = list.filter(function (v) {
+      return /en[-_]/i.test(v.lang || "") || /^en$/i.test(v.lang || "") || /english/i.test(v.name || "");
+    });
+    function find(re) {
+      for (var i = 0; i < en.length; i++) {
+        if (re.test(en[i].lang || "") || re.test(en[i].name || "")) return en[i];
+      }
+      return null;
+    }
+    return find(/en-GB|en_GB|UK English|British|United Kingdom/i)
+      || find(/en-ZA|en_ZA|South Africa/i)
+      || find(/en-AU|en_AU|en-IE|en_IE|en-IN|en_IN/i)
+      || find(/en-US|en_US|US English|United States/i)
+      || en[0]
+      || null;
+  }
+  function ttsReady() {
+    return !!(window.speechSynthesis && pickEnglishVoice());
+  }
+  function ttsHint() {
+    if (!window.speechSynthesis) {
+      return "这台浏览器不能朗读。请用手机上的 Chrome 打开。";
+    }
+    refreshVoices();
+    if (pickEnglishVoice()) return "";
+    if (!voices.length) {
+      return "还没读到语音列表。请先点一次播放。如果仍然没有声音，到系统设置里下载英语语音，能下英国英语更好。";
+    }
+    return "没有找到英语语音。请到手机系统设置里下载英语语音，能下英国英语更好。没有英语语音时，页面其他功能仍可使用。";
+  }
+  function stopSpeak() {
+    speaking = false;
+    if (ttsWatch) { clearInterval(ttsWatch); ttsWatch = null; }
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+  }
+  function speakEnglish(text, onEnd) {
+    stopSpeak();
+    var hint = ttsHint();
+    var voice = pickEnglishVoice();
+    if (!window.speechSynthesis || !text) {
+      if (onEnd) onEnd(false);
+      return { ok: false, hint: hint || "暂时无法播放。" };
+    }
+    if (!voice && refreshVoices().length && !pickEnglishVoice()) {
+      if (onEnd) onEnd(false);
+      return { ok: false, hint: hint };
+    }
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = (voice && voice.lang) ? voice.lang : "en-GB";
+    if (voice) u.voice = voice;
+    u.rate = state.slow ? 0.82 : 0.95;
+    u.pitch = 1;
+    u.onend = function () {
+      speaking = false;
+      if (ttsWatch) { clearInterval(ttsWatch); ttsWatch = null; }
+      if (onEnd) onEnd(true);
+    };
+    u.onerror = function () {
+      speaking = false;
+      if (ttsWatch) { clearInterval(ttsWatch); ttsWatch = null; }
+      if (onEnd) onEnd(false);
+    };
+    speaking = true;
+    try { speechSynthesis.speak(u); }
+    catch (e) {
+      speaking = false;
+      if (onEnd) onEnd(false);
+      return { ok: false, hint: "播放失败。请确认已下载英语语音，并用 Chrome 打开。" };
+    }
+    // Some Chrome builds stop mid-utterance; lightly keep it alive.
+    ttsWatch = setInterval(function () {
+      if (!window.speechSynthesis || !speechSynthesis.speaking) {
+        clearInterval(ttsWatch); ttsWatch = null; return;
+      }
+      try { speechSynthesis.pause(); speechSynthesis.resume(); } catch (e2) {}
+    }, 8000);
+    return { ok: true, hint: "" };
+  }
+
+  function recognitionAvailable() {
+    return !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  }
+  function stopRec() {
+    recActive = false;
+    try { if (rec) rec.stop(); } catch (e) {}
+    rec = null;
+  }
+  function startRec(onResult, onFail) {
+    stopRec();
+    var Ctor = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!Ctor) {
+      if (onFail) onFail("这台手机上没有可用的对照功能，不影响跟读。");
+      return;
+    }
+    try {
+      rec = new Ctor();
+      rec.lang = "en-GB";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      recActive = true;
+      rec.onresult = function (ev) {
+        recActive = false;
+        var said = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
+        if (onResult) onResult(said);
+      };
+      rec.onerror = function () {
+        recActive = false;
+        if (onFail) onFail("对照没有成功，这很常见，继续跟读即可。");
+      };
+      rec.onend = function () { recActive = false; };
+      rec.start();
+    } catch (e) {
+      recActive = false;
+      if (onFail) onFail("对照功能不可用，不影响跟读。");
+    }
+  }
+  function similar(a, b) {
+    function norm(s) {
+      return String(s || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+    }
+    var x = norm(a).split(" ").filter(Boolean);
+    var y = norm(b).split(" ").filter(Boolean);
+    if (!x.length || !y.length) return 0;
+    var map = {};
+    y.forEach(function (w) { map[w] = true; });
+    var hit = 0;
+    x.forEach(function (w) { if (map[w]) hit++; });
+    return hit / Math.max(x.length, y.length);
+  }
+
+  function header(title, extraRight) {
+    return '<div class="topbar">' +
+      '<button class="side" type="button" data-act="home">返回</button>' +
+      "<h1>" + escapeHtml(title) + "</h1>" +
+      '<div class="side right">' + (extraRight || "") + "</div></div>";
+  }
+  function ttsBanner() {
+    if (!window.speechSynthesis) {
+      return '<div class="banner alert"><p>这台浏览器不能朗读。请用手机上的 Chrome 打开。</p></div>';
+    }
+    var list = refreshVoices();
+    // Voices often load a moment later; don't alarm the user before that.
+    if (!list.length) return "";
+    if (pickEnglishVoice()) return "";
+    return '<div class="banner alert"><p>' + escapeHtml(ttsHint()) + "</p></div>";
+  }
+  function storageBanner() {
+    if (!memoryOnly) return "";
+    return '<div class="banner alert"><p>这台浏览器现在记不住进度。你可以照常学习，只是下次打开可能要从头算。如果可以，用 Chrome 打开这个页面后再试一次。</p></div>';
+  }
+  function playBtn(id, label) {
+    return '<button class="secondary" type="button" data-act="play" data-id="' + id + '">' +
+      (label || "播放英文") + "</button>";
+  }
+  function slowToggle() {
+    return '<button class="chip' + (state.slow ? " on" : "") + '" type="button" data-act="toggle-slow">' +
+      (state.slow ? "慢速已开" : "慢速") + "</button>";
+  }
+
+  function renderHome() {
+    var left = weeksLeft();
+    var due = dueList();
+    var remain = todayNewRemaining();
+    var assigned = todayNewQueue();
+    var learnedN = (state.learned || []).length;
+    var pct = Math.round(learnedN / PHRASES.length * 100);
+    var spokenN = (state.daily.spokenIds || []).length;
+    var last = state.last;
+    var canContinue = last && last.screen && last.screen !== "home";
+    var continueLabel = "继续上次学习";
+    if (canContinue) {
+      var names = { browse: "看", listen: "听", speak: "说", learn: "学", review: "背", drill: "练" };
+      continueLabel = "继续上次：" + (names[last.screen] || "学习");
+    }
+
+    var html = '<div class="wrap home">' +
+      storageBanner() +
+      '<p class="kicker">南非出差英语</p>' +
+      '<h1 class="hero-title">听、说、学、背、练、看</h1>' +
+      '<p class="lede">为 2027 年 2 月南非出差准备。按 2 月初算，大约还有 ' + left.weeks + " 周。</p>";
+
+    if (canContinue) {
+      html += '<div class="banner teal"><h2>' + escapeHtml(continueLabel) + "</h2>" +
+        '<button class="primary" type="button" data-act="continue">接着刚才的往下</button></div>';
+    }
+
+    html += '<div class="banner">' +
+      "  <h2>今天建议 · 25–40 分钟</h2>" +
+      "  <p class=\"tiny\">先复习，再学大约 8 条新句子，出声跟读，最后听一小段南非英语。</p>" +
+      "  <ol>" +
+      '    <li><a href="#" data-act="go" data-screen="review">先复习' +
+      (due.length ? "（到期 " + due.length + " 条）" : "（今天暂无到期，也可再巩固）") + "</a></li>" +
+      '    <li><a href="#" data-act="go" data-screen="learn">再学新句子（' +
+      (assigned.length - remain.length) + " / " + assigned.length + "）</a></li>" +
+      '    <li><a href="#" data-act="go" data-screen="speak">出声跟读' +
+      (spokenN ? "（今天已跟读 " + spokenN + " 句）" : "") + "</a></li>" +
+      '    <li><a href="#" data-act="go" data-screen="listen" data-mode="sa">再听一小段南非英语' +
+      (state.daily.heardSa ? "（今天已打开过）" : "") + "</a></li>" +
+      "  </ol></div>";
+
+    html += '<div class="progress-wrap"><p class="muted">已学会 ' + learnedN + " / " + PHRASES.length +
+      " 条 · " + pct + "%</p><div class=\"bar\"><i style=\"width:" + pct + '%"></i></div></div>';
+
+    html += '<div class="grid">' +
+      tile("browse", "看", "按场景看全部句子") +
+      tile("listen", "听", "朗读，或听南非口音") +
+      tile("speak", "说", "先听再出声跟读") +
+      tile("learn", "学", "每天大约 8 条新句子") +
+      tile("review", "背", "先想再翻开") +
+      tile("drill", "练", "按出差情景开口") +
+      "</div>" +
+      '<p class="tiny">不用登录，没有广告。句子朗读不需要网络；听南非电台或视频时需要联网。</p>' +
+      "</div>";
+    return html;
+  }
+  function tile(screenName, title, sub) {
+    return '<button class="tile" type="button" data-act="go" data-screen="' + screenName + '">' +
+      "<b>" + title + "</b><span>" + escapeHtml(sub) + "</span></button>";
+  }
+
+  function sceneChips(current, includeAll) {
+    var html = '<div class="chips">';
+    if (includeAll) {
+      html += '<button class="chip' + (!current ? " on" : "") + '" type="button" data-act="scene" data-scene="">全部</button>';
+    }
+    SCENE_ORDER.forEach(function (s) {
+      html += '<button class="chip' + (current === s ? " on" : "") + '" type="button" data-act="scene" data-scene="' +
+        escapeHtml(s) + '">' + escapeHtml(SCENE_SHORT[s] || s) + "</button>";
+    });
+    html += "</div>";
+    return html;
+  }
+  function phrasesByScene(scene) {
+    if (!scene) return PHRASES.slice();
+    return PHRASES.filter(function (p) { return p.scene === scene; });
+  }
+
+  function renderBrowse() {
+    var scene = ctx.scene || "";
+    var list = phrasesByScene(scene);
+    var html = header("看句子") + sceneChips(scene, true) + '<div class="wrap">';
+    html += '<p class="tiny">共 ' + list.length + " 条。英文和中文都在，可点开看说明，也可播放。</p>";
+    list.forEach(function (p) {
+      var open = ctx.openId === p.id;
+      html += '<article class="item" data-act="toggle-note" data-id="' + p.id + '">' +
+        '<div class="en">' + escapeHtml(p.en) + "</div>" +
+        '<div class="zh">' + escapeHtml(p.zh) + "</div>" +
+        '<div class="meta"><span class="tag">' + escapeHtml(p.scene) + "</span>" +
+        '<span class="tag' + (p.priority === "后补" ? " copper" : "") + '">' + escapeHtml(p.priority) + "</span>" +
+        (p.speak ? "" : '<span class="tag copper">只辨认</span>') + "</div>";
+      if (p.note) {
+        html += open
+          ? '<div class="note">' + escapeHtml(p.note) + "</div>"
+          : '<p class="tiny" style="margin-top:8px">点开看说明</p>';
+      }
+      html += '<div class="btn-row" style="margin-top:10px">' + playBtn(p.id, "播放") + "</div></article>";
+    });
+    html += '<div class="list-end"></div></div>';
+    return html;
+  }
+
+  function renderListen() {
+    var mode = ctx.mode || "tts";
+    var scene = ctx.scene || "";
+    var html = header("听") +
+      '<div class="chips">' +
+      '<button class="chip' + (mode === "tts" ? " on" : "") + '" type="button" data-act="listen-mode" data-mode="tts">系统朗读</button>' +
+      '<button class="chip' + (mode === "sa" ? " on" : "") + '" type="button" data-act="listen-mode" data-mode="sa">南非口音听力</button>' +
+      "</div><div class=\"wrap\">";
+
+    if (mode === "sa") {
+      html += '<div class="banner alert"><p>系统朗读多半是英式或美式，只用来记句子。要熟悉南非口音，请听下面这些已经核对过的免费来源。</p>' +
+        "<p>南非比北京时间晚大约 6 小时。你晚上听，当地多半是下午，适合听直播；早上听，当地还是深夜，更适合听已经发布的新闻或讲话。</p></div>";
+      SA_SOURCES.forEach(function (s) {
+        html += '<a class="source card" data-act="open-sa" href="' + escapeHtml(s.href) + '" target="_blank" rel="noopener noreferrer">' +
+          "<b>" + escapeHtml(s.name) + "</b><span class=\"tiny\">" + escapeHtml(s.why) + "</span></a>";
+      });
+      html += '<p class="tiny">有的页面可能提示注册免费账号，电台和新闻按官方说明可在国外收听。视频网站上可能有平台广告。</p></div>';
+      return html;
+    }
+
+    html += ttsBanner();
+    html += '<p class="lede">用手机系统语音朗读英文，优先英式英语。可单句播放、按场景连播，或先听再跟读。</p>';
+    html += '<div style="margin:12px 0">' + slowToggle() + "</div></div>";
+    html += sceneChips(scene, true);
+    html += '<div class="wrap">';
+    var list = phrasesByScene(scene);
+    var idx = Math.min(ctx.index || 0, Math.max(0, list.length - 1));
+    ctx.index = idx;
+    var p = list[idx];
+    if (p) {
+      html += '<div class="bigcard card">' +
+        '<p class="scene-line">' + escapeHtml(p.scene) + " · " + (idx + 1) + " / " + list.length +
+        (p.speak ? "" : " · 只辨认") + "</p>" +
+        '<p class="phrase-en">' + escapeHtml(p.en) + "</p>" +
+        '<p class="phrase-zh">' + escapeHtml(p.zh) + "</p>" +
+        (p.note ? '<div class="note">' + escapeHtml(p.note) + "</div>" : "") +
+        "</div>";
+      html += playBtn(p.id);
+      html += '<div class="btn-row">' +
+        '<button class="ghost" type="button" data-act="prev">上一句</button>' +
+        '<button class="ghost" type="button" data-act="next">下一句</button></div>';
+      html += '<div class="btn-row">' +
+        '<button class="secondary" type="button" data-act="play-list">按场景连播</button>' +
+        '<button class="secondary" type="button" data-act="shadow-list">重复跟读</button></div>';
+      html += '<p class="status" id="listen-status"></p>';
+    }
+    html += "</div>";
+    return html;
+  }
+
+  function renderSpeak() {
+    var list = phrasesByScene(ctx.scene || "").filter(speakable);
+    if (!list.length) list = PHRASES.filter(speakable);
+    var idx = Math.min(ctx.index || 0, Math.max(0, list.length - 1));
+    ctx.index = idx;
+    var p = list[idx];
+    var phase = ctx.phase || "ready"; // ready | heard | done
+    var html = header("跟读") + sceneChips(ctx.scene || "", true) + '<div class="wrap">';
+    html += ttsBanner();
+    html += '<p class="lede">只跟读需要开口的句子。先听一遍，再出声说；然后可以再听对照。语音对照是可选的，没有也不影响练习。</p>';
+    html += '<div style="margin:8px 0 12px">' + slowToggle() + "</div>";
+    if (p) {
+      html += '<div class="bigcard card">' +
+        '<p class="scene-line">' + escapeHtml(p.scene) + " · " + (idx + 1) + " / " + list.length + "</p>" +
+        '<p class="phrase-zh">' + escapeHtml(p.zh) + "</p>";
+      if (phase !== "ready") {
+        html += '<p class="phrase-en" style="margin-top:14px">' + escapeHtml(p.en) + "</p>";
+      } else {
+        html += '<p class="tiny" style="margin-top:12px">先听声音，听完再看英文也没关系。</p>';
+      }
+      html += "</div>";
+      if (phase === "ready") {
+        html += '<button class="primary" type="button" data-act="speak-hear">先听一遍</button>';
+      } else if (phase === "heard") {
+        html += '<div class="banner teal"><p>请出声把这句说出来。</p></div>';
+        html += '<button class="primary" type="button" data-act="speak-done">我说完了</button>';
+        html += '<div class="btn-row"><button class="ghost" type="button" data-act="speak-hear">再听一遍</button></div>';
+      } else {
+        html += '<div class="btn-row">' + playBtn(p.id, "再听对照") +
+          '<button class="secondary" type="button" data-act="speak-next">下一句</button></div>';
+        if (recognitionAvailable()) {
+          html += '<div class="btn-row"><button class="ghost" type="button" data-act="speak-check">可选：对照一下</button></div>';
+        }
+        html += '<p class="status" id="speak-status">' + escapeHtml(ctx.feedback || "可以再听一遍，对照自己刚说的。") + "</p>";
+      }
+    }
+    html += "</div>";
+    return html;
+  }
+
+  function renderLearn() {
+    var remain = todayNewRemaining();
+    var assigned = todayNewQueue();
+    var done = assigned.length - remain.length;
+    var p = remain[0];
+    var html = header("学新句子") + '<div class="wrap">';
+    html += ttsBanner();
+    html += '<p class="lede">按先学再后补的顺序来。今天建议大约 ' + assigned.length + " 条。</p>";
+    html += '<div class="progress-wrap"><p class="muted">今天已学 ' + done + " / " + assigned.length +
+      "</p><div class=\"bar\"><i style=\"width:" + (assigned.length ? Math.round(done / assigned.length * 100) : 0) + '%"></i></div></div>';
+
+    if (!p) {
+      if (unlearnedList().length === 0) {
+        html += '<div class="banner good"><h2>全部 137 条都已学过一遍</h2><p>接下来以复习和情景演练为主。</p>' +
+          '<div class="btn-row"><button class="primary" type="button" data-act="go" data-screen="review">去复习</button></div></div>';
+      } else {
+        html += '<div class="banner good"><h2>今天这批已经学完</h2><p>可以去复习，或明天再学下一批。先不要一次加太多。</p>' +
+          '<div class="btn-row"><button class="primary" type="button" data-act="go" data-screen="review">进入复习</button>' +
+          '<button class="secondary" type="button" data-act="go" data-screen="speak">去跟读</button></div></div>';
+      }
+      html += "</div>";
+      return html;
+    }
+
+    html += '<div class="bigcard card">' +
+      '<p class="scene-line"><span class="tag">' + escapeHtml(p.scene) + "</span> " +
+      '<span class="tag' + (p.priority === "后补" ? " copper" : "") + '">' + escapeHtml(p.priority) + "</span>" +
+      (p.speak ? "" : ' <span class="tag copper">只辨认，不必说出口</span>') + "</p>" +
+      '<p class="phrase-en">' + escapeHtml(p.en) + "</p>" +
+      '<p class="phrase-zh">' + escapeHtml(p.zh) + "</p>" +
+      (p.note ? '<div class="note">' + escapeHtml(p.note) + "</div>" : "") +
+      "</div>";
+    html += '<div class="btn-row">' + playBtn(p.id) +
+      (p.speak ? '<button class="secondary" type="button" data-act="learn-shadow" data-id="' + p.id + '">跟读</button>' : "") +
+      "</div>";
+    html += '<div class="btn-row"><button class="goodbtn" type="button" data-act="learn-done" data-id="' + p.id + '">学会了，进入复习</button></div>';
+    html += '<p class="tiny" style="margin-top:10px">点「学会了」后，这条会进入复习。今天余下的新句子会接着出现。</p></div>';
+    return html;
+  }
+
+  function renderReview() {
+    var due = dueList();
+    var idx = ctx.index || 0;
+    if (idx >= due.length) idx = 0;
+    ctx.index = idx;
+    var html = header("背") + '<div class="wrap">';
+    html += ttsBanner();
+    if (!due.length) {
+      var learnedN = (state.learned || []).length;
+      html += '<div class="banner good"><h2>现在没有到期的卡片</h2>';
+      if (!learnedN) {
+        html += "<p>先去学几条新句子，学完再回来背。</p>" +
+          '<div class="btn-row"><button class="primary" type="button" data-act="go" data-screen="learn">去学新句子</button></div>';
+      } else {
+        html += "<p>已学会 " + learnedN + " 条。先去学今天的新句子，或做情景演练。</p>" +
+          '<div class="btn-row"><button class="primary" type="button" data-act="go" data-screen="learn">学新句子</button>' +
+          '<button class="secondary" type="button" data-act="go" data-screen="drill">去演练</button></div>';
+      }
+      html += "</div></div>";
+      return html;
+    }
+    var p = byId(due[idx]);
+    var flipped = !!ctx.flipped;
+    if (!p) {
+      html += "<p>这条卡片找不到了。</p></div>";
+      return html;
+    }
+    var recOnly = !p.speak;
+    html += '<p class="muted">到期 ' + due.length + " 条 · 第 " + (idx + 1) + " 条</p>";
+    html += '<div class="prompt card" data-act="flip">' +
+      '<div class="ask">' + (recOnly ? "看英文，先回想它的意思" : "先想一想英文，再点开看答案") + "</div>";
+    if (!flipped) {
+      html += '<div class="q">' + escapeHtml(recOnly ? p.en : p.zh) + "</div>";
+      if (!recOnly) html += '<p class="tiny" style="margin-top:12px">场景：' + escapeHtml(p.scene) + "</p>";
+      else html += '<p class="tiny" style="margin-top:12px">这是辨认卡片，不必说出口。</p>';
+    } else {
+      if (recOnly) {
+        html += '<div class="q">' + escapeHtml(p.zh) + "</div>";
+        html += '<p class="phrase-en" style="margin-top:14px;font-size:20px">' + escapeHtml(p.en) + "</p>";
+      } else {
+        html += '<div class="q" style="font-family:Georgia,serif">' + escapeHtml(p.en) + "</div>";
+        html += '<p class="phrase-zh">' + escapeHtml(p.zh) + "</p>";
+      }
+      html += '<p class="tiny" style="margin-top:10px">' + escapeHtml(p.scene) +
+        (p.priority ? " · " + p.priority : "") + "</p>";
+      if (p.note) html += '<div class="note" style="text-align:left">' + escapeHtml(p.note) + "</div>";
+    }
+    html += "</div>";
+    if (!flipped) {
+      html += '<button class="primary" type="button" data-act="flip">翻开看答案</button>';
+    } else {
+      html += '<div class="btn-row">' + playBtn(p.id, "播放英文") + "</div>";
+      html += '<div class="btn-row">' +
+        '<button class="danger" type="button" data-act="srs-hard" data-id="' + p.id + '">还不熟</button>' +
+        '<button class="goodbtn" type="button" data-act="srs-good" data-id="' + p.id + '">记住了</button></div>';
+      html += '<p class="tiny" style="margin-top:10px">还不熟会很快再出现；记住了会隔几天再来。</p>';
+    }
+    html += "</div>";
+    return html;
+  }
+
+  function renderDrill() {
+    var scene = ctx.scene || DRILL_FOCUS[0];
+    var list = phrasesByScene(scene);
+    var idx = Math.min(ctx.index || 0, Math.max(0, list.length - 1));
+    ctx.index = idx;
+    var p = list[idx];
+    var revealed = !!ctx.revealed;
+    var html = header("情景演练") + '<div class="chips">';
+    SCENE_ORDER.forEach(function (s) {
+      var focus = DRILL_FOCUS.indexOf(s) >= 0;
+      html += '<button class="chip' + (scene === s ? " on" : "") + '" type="button" data-act="scene" data-scene="' +
+        escapeHtml(s) + '">' + (focus ? "" : "") + escapeHtml(SCENE_SHORT[s] || s) + "</button>";
+    });
+    html += '</div><div class="wrap">';
+    html += '<p class="lede">先看中文情景，自己说出来，再揭开参考句子并播放。出发前两周可以按过关、打车问路、酒店、用餐、开会、请人重复来轮。</p>';
+    if (p) {
+      var recOnly = !p.speak;
+      html += '<div class="prompt card">' +
+        '<div class="ask">' + escapeHtml(p.scene) + " · " + (idx + 1) + " / " + list.length +
+        (recOnly ? " · 先看英文，回想意思" : " · 请先说出英文") + "</div>";
+      if (!revealed) {
+        html += '<div class="q">' + escapeHtml(recOnly ? p.en : p.zh) + "</div>";
+      } else {
+        html += '<div class="q" style="font-family:Georgia,serif">' + escapeHtml(p.en) + "</div>";
+        html += '<p class="phrase-zh">' + escapeHtml(p.zh) + "</p>";
+        if (p.note) html += '<div class="note" style="text-align:left">' + escapeHtml(p.note) + "</div>";
+      }
+      html += "</div>";
+      if (!revealed) {
+        html += '<button class="primary" type="button" data-act="drill-reveal">我说完了，看参考</button>';
+      } else {
+        html += '<div class="btn-row">' + playBtn(p.id, "播放参考") +
+          '<button class="secondary" type="button" data-act="drill-next">下一句</button></div>';
+        html += '<div class="btn-row"><button class="ghost" type="button" data-act="drill-restart">这一组从头再来</button></div>';
+      }
+    }
+    html += "</div>";
+    return html;
+  }
+
+  function paint() {
+    var root = $("#app");
+    var html = "";
+    if (screen === "home") html = renderHome();
+    else if (screen === "browse") html = renderBrowse();
+    else if (screen === "listen") html = renderListen();
+    else if (screen === "speak") html = renderSpeak();
+    else if (screen === "learn") html = renderLearn();
+    else if (screen === "review") html = renderReview();
+    else if (screen === "drill") html = renderDrill();
+    else html = renderHome();
+    root.innerHTML = html;
+    if (screen !== "home") rememberLast();
+  }
+
+  function go(name, nextCtx) {
+    stopSpeak();
+    stopRec();
+    if (playlistTimer) { clearTimeout(playlistTimer); playlistTimer = null; }
+    screen = name;
+    ctx = nextCtx || {};
+    paint();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function continueLast() {
+    var last = state.last;
+    if (!last || !last.screen || last.screen === "home") {
+      var due = dueList();
+      go(due.length ? "review" : "learn");
+      return;
+    }
+    go(last.screen, { scene: last.scene || "", index: last.index || 0, mode: last.mode || null });
+  }
+
+  function currentListenList() {
+    return phrasesByScene(ctx.scene || "");
+  }
+  function currentSpeakList() {
+    var list = phrasesByScene(ctx.scene || "").filter(speakable);
+    return list.length ? list : PHRASES.filter(speakable);
+  }
+
+  function setStatus(id, text) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = text || "";
+  }
+
+  function playFromList(autoAdvance, shadow) {
+    var list = currentListenList();
+    if (!list.length) return;
+    var p = list[ctx.index || 0];
+    if (!p) return;
+    setStatus("listen-status", shadow ? "请听，然后出声跟读。" : "正在播放…");
+    var res = speakEnglish(p.en, function (ok) {
+      if (screen !== "listen") return;
+      if (shadow) {
+        setStatus("listen-status", "现在请出声跟读，跟完再点下一句或再听一次。");
+        return;
+      }
+      if (autoAdvance && ctx.playingList && ok) {
+        if ((ctx.index || 0) < list.length - 1) {
+          playlistTimer = setTimeout(function () {
+            ctx.index = (ctx.index || 0) + 1;
+            paint();
+            playFromList(true, false);
+          }, 650);
+        } else {
+          ctx.playingList = false;
+          setStatus("listen-status", "这一组已播完。");
+        }
+      } else {
+        setStatus("listen-status", ok ? "" : (ttsHint() || "没有播放成功。"));
+      }
+    });
+    if (!res.ok) setStatus("listen-status", res.hint);
+  }
+
+  function onPlay(id) {
+    var p = byId(+id);
+    if (!p) return;
+    var res = speakEnglish(p.en, function (ok) {
+      if (!ok && ttsHint()) {
+        var el = $(".status")[0] || $("#listen-status") || $("#speak-status");
+        if (el) el.textContent = ttsHint();
+      }
+    });
+    if (!res.ok) {
+      var box = $("#listen-status") || $("#speak-status");
+      if (box) box.textContent = res.hint;
+      else if (res.hint) window.alert(res.hint);
+    }
+  }
+
+  function afterSrs() {
+    var due = dueList();
+    ctx.flipped = false;
+    if (!due.length) { ctx.index = 0; paint(); return; }
+    if ((ctx.index || 0) >= due.length) ctx.index = 0;
+    paint();
+  }
+
+  function handle(e) {
+    var t = e.target.closest("[data-act]");
+    if (!t) return;
+    var act = t.getAttribute("data-act");
+    if (act === "open-sa") {
+      markHeardSa();
+      return; // let the link open
+    }
+    e.preventDefault();
+
+    if (act === "home") return go("home");
+    if (act === "go") {
+      var next = { mode: t.getAttribute("data-mode") || undefined };
+      return go(t.getAttribute("data-screen"), next);
+    }
+    if (act === "continue") return continueLast();
+    if (act === "toggle-slow") {
+      state.slow = !state.slow;
+      saveState();
+      return paint();
+    }
+    if (act === "play") return onPlay(t.getAttribute("data-id"));
+    if (act === "scene") {
+      ctx.scene = t.getAttribute("data-scene") || "";
+      ctx.index = 0;
+      ctx.phase = "ready";
+      ctx.revealed = false;
+      ctx.flipped = false;
+      ctx.openId = null;
+      return paint();
+    }
+    if (act === "toggle-note") {
+      var nid = +t.getAttribute("data-id");
+      ctx.openId = ctx.openId === nid ? null : nid;
+      return paint();
+    }
+    if (act === "listen-mode") {
+      ctx.mode = t.getAttribute("data-mode") || "tts";
+      ctx.playingList = false;
+      stopSpeak();
+      return paint();
+    }
+    if (act === "prev") {
+      stopSpeak();
+      ctx.playingList = false;
+      ctx.index = Math.max(0, (ctx.index || 0) - 1);
+      return paint();
+    }
+    if (act === "next") {
+      stopSpeak();
+      ctx.playingList = false;
+      var lst = currentListenList();
+      ctx.index = Math.min(lst.length - 1, (ctx.index || 0) + 1);
+      return paint();
+    }
+    if (act === "play-list") {
+      ctx.playingList = true;
+      playFromList(true, false);
+      return;
+    }
+    if (act === "shadow-list") {
+      ctx.playingList = false;
+      playFromList(false, true);
+      return;
+    }
+    if (act === "speak-hear") {
+      var sp = currentSpeakList()[ctx.index || 0];
+      if (!sp) return;
+      ctx.phase = "heard";
+      paint();
+      speakEnglish(sp.en, function () {});
+      return;
+    }
+    if (act === "speak-done") {
+      var sp2 = currentSpeakList()[ctx.index || 0];
+      if (sp2) markSpoken(sp2.id);
+      ctx.phase = "done";
+      ctx.feedback = "可以再听一遍，对照自己刚说的。";
+      return paint();
+    }
+    if (act === "speak-next") {
+      stopSpeak();
+      var sl = currentSpeakList();
+      ctx.index = Math.min(sl.length - 1, (ctx.index || 0) + 1);
+      if (ctx.index < sl.length) ctx.phase = "ready";
+      ctx.feedback = "";
+      return paint();
+    }
+    if (act === "speak-check") {
+      var sp3 = currentSpeakList()[ctx.index || 0];
+      if (!sp3) return;
+      setStatus("speak-status", "请对着手机说一遍这句英文…");
+      startRec(function (said) {
+        var score = similar(said, sp3.en);
+        if (score >= 0.55) ctx.feedback = "听起来接近。还可以再听对照一次。";
+        else ctx.feedback = "对照结果不太像，很常见。再听一遍，跟着说就好。你说的是：" + (said || "（没听清）");
+        paint();
+      }, function (msg) {
+        ctx.feedback = msg;
+        paint();
+      });
+      return;
+    }
+    if (act === "learn-shadow") {
+      var lp = byId(+t.getAttribute("data-id"));
+      if (!lp) return;
+      speakEnglish(lp.en, function () {
+        markSpoken(lp.id);
+      });
+      return;
+    }
+    if (act === "learn-done") {
+      markLearned(+t.getAttribute("data-id"));
+      return paint();
+    }
+    if (act === "flip") {
+      ctx.flipped = true;
+      return paint();
+    }
+    if (act === "srs-hard") {
+      markHard(+t.getAttribute("data-id"));
+      return afterSrs();
+    }
+    if (act === "srs-good") {
+      markGood(+t.getAttribute("data-id"));
+      return afterSrs();
+    }
+    if (act === "drill-reveal") {
+      ctx.revealed = true;
+      var dp = phrasesByScene(ctx.scene || DRILL_FOCUS[0])[ctx.index || 0];
+      if (dp && dp.speak) markSpoken(dp.id);
+      return paint();
+    }
+    if (act === "drill-next") {
+      stopSpeak();
+      var dl = phrasesByScene(ctx.scene || DRILL_FOCUS[0]);
+      ctx.index = Math.min(dl.length - 1, (ctx.index || 0) + 1);
+      ctx.revealed = false;
+      return paint();
+    }
+    if (act === "drill-restart") {
+      stopSpeak();
+      ctx.index = 0;
+      ctx.revealed = false;
+      return paint();
+    }
+  }
+
+  function init() {
+    state = loadState();
+    if (window.speechSynthesis) {
+      refreshVoices();
+      try { speechSynthesis.addEventListener("voiceschanged", refreshVoices); } catch (e) {}
+      if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = refreshVoices;
+      }
+    }
+    document.getElementById("app").addEventListener("click", handle);
+    go("home");
+  }
+
+  window.SA_APP = {
+    phrases: PHRASES,
+    sources: SA_SOURCES,
+    go: function (name) { go(name, {}); },
+    getScreen: function () { return screen; },
+    getState: function () { return state; }
+  };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+
+  </script>
+</body>
+</html>
